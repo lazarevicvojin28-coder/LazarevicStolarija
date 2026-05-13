@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lazarević Stolarija — Zanat, Kvalitet, Tradicija</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Libre+Baskerville:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a08;
+    --off-white: #f5f2eb;
+    --gold: #c9973b;
+    --red: #8b5e3c;
+    --mid: #6b6760;
+    --line: 2px solid var(--black);
+    --brown-dark: #382a1a;
+    --cream: #f5f0e8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Space Grotesk', sans-serif; background: var(--cream); color: var(--black); }
+
+  /* NAV */
+  nav {
+    border-bottom: var(--line);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: stretch;
+    height: 64px;
+    position: sticky; top: 0; z-index: 100;
+    background: var(--cream);
+  }
+  .nav-logo {
+    border-right: var(--line);
+    padding: 0 2rem;
+    display: flex; align-items: center;
+    font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 700;
+    letter-spacing: -1px;
+    background: var(--black); color: var(--gold);
+  }
+  .nav-menu {
+    display: flex; align-items: center;
+    padding: 0 2rem; gap: 0;
+  }
+  .nav-menu a {
+    padding: 0 1.5rem; text-decoration: none; color: var(--black);
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.5px;
+    height: 100%; display: flex; align-items: center;
+    border-right: 1px solid rgba(0,0,0,0.12);
+    transition: background 0.15s;
+  }
+  .nav-menu a:hover { background: var(--gold); }
+  .nav-right {
+    border-left: var(--line);
+    padding: 0 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .nav-cta {
+    background: var(--gold); border: 2px solid var(--black);
+    padding: 8px 20px; font-weight: 700; font-size: 0.78rem;
+    letter-spacing: 1px; text-transform: uppercase; text-decoration: none;
+    color: var(--black); transition: background 0.15s; cursor: pointer; border: none;
+  }
+  .nav-cta:hover { background: var(--brown-dark); color: var(--gold); }
+
+  /* HERO – Brutalist Grid */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    border-bottom: var(--line);
+    min-height: 92vh;
+  }
+  .hero-main {
+    border-right: var(--line);
+    padding: 5% 6%;
+    display: flex; flex-direction: column; justify-content: space-between;
+    background: var(--cream);
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--gold); border: 2px solid var(--black);
+    padding: 4px 12px; font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; margin-bottom: 2rem;
+  }
+  .hero-title {
+    font-size: 5.5rem; font-weight: 700; line-height: 0.92;
+    letter-spacing: -3px; margin-bottom: 2rem;
+  }
+  .hero-title em {
+    font-family: 'Libre Baskerville', serif;
+    font-style: italic; color: var(--red); font-weight: 400;
+  }
+  .hero-desc { font-size: 1rem; line-height: 1.7; color: var(--mid); max-width: 380px; margin-bottom: 3rem; font-weight: 300; }
+  .hero-actions { display: flex; gap: 1rem; }
+  .btn-black { background: var(--black); color: var(--cream); padding: 14px 32px; font-weight: 700; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; border: 2px solid var(--black); transition: all 0.15s; cursor: pointer; }
+  .btn-black:hover { background: var(--gold); color: var(--black); }
+  .btn-outline-b { border: 2px solid var(--black); padding: 14px 28px; font-weight: 700; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; color: var(--black); transition: all 0.15s; background: transparent; cursor: pointer; }
+  .btn-outline-b:hover { background: var(--black); color: var(--cream); }
+
+  .hero-img {
+    background: linear-gradient(135deg, #4a3520, #2a1a08);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; padding: 4rem;
+  }
+  .hero-img-art {
+    animation: breathe 5s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+  .hero-overlay-text {
+    position: absolute; bottom: 2rem; left: 2rem;
+    font-size: 0.65rem; color: rgba(245,242,235,0.4);
+    letter-spacing: 3px; text-transform: uppercase;
+  }
+
+  /* MARQUEE */
+  .marquee-bar {
+    background: var(--gold); border-bottom: var(--line);
+    overflow: hidden; padding: 0; height: 42px;
+    display: flex; align-items: center;
+  }
+  .marquee-track {
+    display: flex; gap: 4rem; white-space: nowrap;
+    animation: marquee 18s linear infinite;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .m-sep { color: var(--black); opacity: 0.4; }
+
+  /* EDITORIAL GRID */
+  .editorial {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    border-bottom: var(--line);
+    background: var(--cream);
+  }
+  .ed-left { grid-column: 1/5; border-right: var(--line); padding: 3rem 2.5rem; }
+  .ed-left h2 { font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 2rem; }
+  .stat-block { border-top: var(--line); padding: 1.5rem 0; }
+  .stat-block .big { font-size: 3.5rem; font-weight: 700; letter-spacing: -2px; }
+  .stat-block .big em { font-family: 'Libre Baskerville', serif; font-style: italic; color: var(--gold); }
+  .stat-block p { font-size: 0.82rem; color: var(--mid); margin-top: 0.25rem; }
+
+  .ed-mid { grid-column: 5/9; border-right: var(--line); padding: 3rem 2.5rem; }
+  .product-featured {
+    border: var(--line); padding: 2rem;
+    transition: background 0.2s; cursor: pointer;
+    position: relative; overflow: hidden;
+  }
+  .product-featured:hover { background: var(--gold); }
+  .product-featured + .product-featured { margin-top: -2px; }
+  .pf-num { font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; color: var(--mid); margin-bottom: 0.5rem; }
+  .pf-name { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .pf-price { font-size: 0.9rem; color: var(--mid); }
+  .pf-arrow { position: absolute; top: 1.5rem; right: 1.5rem; font-size: 1.2rem; opacity: 0; transition: opacity 0.2s; }
+  .product-featured:hover .pf-arrow { opacity: 1; }
+
+  .ed-right { grid-column: 9/13; padding: 3rem 2.5rem; }
+  .ed-right h2 { font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1.5rem; }
+  .process-step { border-top: 1px solid rgba(0,0,0,0.12); padding: 1.2rem 0; display: flex; gap: 1rem; align-items: flex-start; }
+  .step-n { font-size: 0.65rem; font-weight: 700; letter-spacing: 1px; color: var(--mid); min-width: 24px; padding-top: 3px; }
+  .step-t { font-size: 0.88rem; font-weight: 500; }
+  .step-d { font-size: 0.78rem; color: var(--mid); margin-top: 0.2rem; font-weight: 300; }
+
+  /* PRODUCTS FULL SECTION */
+  .products-section { padding: 4rem 4%; border-bottom: var(--line); background: var(--cream); }
+  .products-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: var(--line);
+  }
+  .products-header h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.5px; }
+  .products-header a { font-size: 0.8rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; color: var(--black); border-bottom: 2px solid var(--black); }
+
+  .p-bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: var(--line); }
+  .pb-card { border-right: var(--line); border-bottom: var(--line); overflow: hidden; cursor: pointer; transition: background 0.2s; }
+  .pb-card:nth-child(4n) { border-right: none; }
+  .pb-card:nth-last-child(-n+4) { border-bottom: none; }
+  .pb-card:hover { background: var(--gold); }
+  .pb-img { height: 200px; display: flex; align-items: center; justify-content: center; border-bottom: var(--line); background: #f0ece3; }
+  .pb-info { padding: 1.25rem; }
+  .pb-cat { font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--mid); margin-bottom: 0.4rem; }
+  .pb-name { font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .pb-meta { font-size: 0.78rem; color: var(--mid); margin-bottom: 1rem; }
+  .pb-footer { display: flex; align-items: center; justify-content: space-between; }
+  .pb-price { font-size: 1rem; font-weight: 700; }
+  .pb-3d { font-size: 0.65rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; background: var(--black); color: var(--cream); padding: 5px 12px; transition: background 0.2s; }
+  .pb-card:hover .pb-3d { background: var(--cream); color: var(--black); }
+
+  /* 3D SECTION */
+  .s3d {
+    display: grid; grid-template-columns: 5fr 7fr;
+    border-bottom: var(--line); min-height: 560px;
+    background: var(--cream);
+  }
+  .s3d-copy { border-right: var(--line); padding: 5% 6%; display: flex; flex-direction: column; justify-content: space-between; }
+  .s3d-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--mid); margin-bottom: 1.5rem; }
+  .s3d-title { font-size: 3rem; font-weight: 700; letter-spacing: -2px; line-height: 1.05; margin-bottom: 1.5rem; }
+  .s3d-title em { font-family: 'Libre Baskerville', serif; font-style: italic; font-weight: 400; color: var(--red); }
+  .s3d-desc { font-size: 0.9rem; color: var(--mid); line-height: 1.8; font-weight: 300; margin-bottom: 2rem; }
+
+  .s3d-window { background: #1a1a18; display: flex; flex-direction: column; }
+  .s3d-win-bar {
+    display: flex; align-items: center; padding: 0.75rem 1.5rem; gap: 0.5rem;
+    border-bottom: 1px solid #333;
+  }
+  .win-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .win-title { font-size: 0.7rem; color: #666; margin-left: 0.75rem; letter-spacing: 1px; text-transform: uppercase; }
+  .s3d-win-canvas { flex: 1; display: flex; align-items: center; justify-content: center; }
+  .wardrobe-3d {
+    animation: wardFloat 5s ease-in-out infinite;
+    transform-style: preserve-3d;
+  }
+  @keyframes wardFloat {
+    0%, 100% { transform: perspective(700px) rotateY(-15deg) rotateX(8deg) translateY(0); }
+    50% { transform: perspective(700px) rotateY(-15deg) rotateX(8deg) translateY(-16px); }
+  }
+
+  /* FOOTER */
+  footer { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; background: var(--cream); border-top: var(--line); }
+  .foot-brand { border-right: var(--line); padding: 3rem 2.5rem; }
+  .foot-brand .logo-f { font-size: 2rem; font-weight: 700; letter-spacing: -1px; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.3rem; }
+  .logo-f-dot { width: 10px; height: 10px; background: var(--gold); border-radius: 50%; display: inline-block; }
+  .foot-brand p { font-size: 0.82rem; color: var(--mid); line-height: 1.7; font-weight: 300; margin-bottom: 1.5rem; }
+  .foot-contact { font-size: 0.8rem; line-height: 1.8; }
+  .foot-col { border-right: var(--line); padding: 3rem 2rem; }
+  .foot-col:last-child { border-right: none; }
+  .foot-col h4 { font-size: 0.65rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 1.5rem; }
+  .foot-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .foot-col ul a { text-decoration: none; color: var(--mid); font-size: 0.85rem; font-weight: 300; transition: color 0.15s; }
+  .foot-col ul a:hover { color: var(--black); }
+  .foot-bottom { border-top: var(--line); grid-column: 1/-1; padding: 1.25rem 2.5rem; display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--mid); background: var(--cream); }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .p-bento { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-main { border-right: none; border-bottom: var(--line); }
+    .hero-img { min-height: 50vh; }
+    .editorial { grid-template-columns: 1fr; }
+    .ed-left, .ed-mid, .ed-right { grid-column: 1; border-right: none; border-bottom: var(--line); }
+    .ed-right { border-bottom: none; }
+    footer { grid-template-columns: 1fr; }
+    .foot-col, .foot-brand { border-right: none; border-bottom: var(--line); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Lazarević<span style="color:var(--gold);">.</span></div>
+  <div class="nav-menu">
+    <a href="#kolekcija">Usluge</a>
+    <a href="#radovi">Portfolio</a>
+    <a href="#proces">Proces</a>
+    <a href="#kontakt">O nama</a>
+  </div>
+  <div class="nav-right">
+    <button class="nav-cta">Kontaktiraj nas</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-main">
+    <div>
+      <span class="hero-tag">Srpska stolarija · Od 1987.</span>
+      <div class="hero-title">Drvo.<br><em>Rađeno</em><br>za vek.</div>
+    </div>
+    <p class="hero-desc">Nameštaj i drveni predmeti rađeni po vašim zahtevima. Lokalno drvo, rukom majstora — komadi koji se nasleđuju, ne prave.</p>
+    <div class="hero-actions">
+      <button class="btn-black">Pogledaj radove</button>
+      <button class="btn-outline-b">O nama →</button>
+    </div>
+  </div>
+  <div class="hero-img">
+    <div class="hero-img-art">
+      <svg width="300" height="340" viewBox="0 0 300 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="40" y="140" width="220" height="40" rx="0" fill="#c9973b"/>
+        <rect x="40" y="70" width="220" height="75" rx="0" fill="#8b5e3c"/>
+        <rect x="20" y="90" width="30" height="90" fill="#c9973b"/>
+        <rect x="250" y="90" width="30" height="90" fill="#c9973b"/>
+        <rect x="52" y="178" width="18" height="80" fill="#6b4428"/>
+        <rect x="230" y="178" width="18" height="80" fill="#6b4428"/>
+        <line x1="40" y1="105" x2="260" y2="105" stroke="rgba(0,0,0,0.1)" stroke-width="1"/>
+        <line x1="40" y1="120" x2="260" y2="120" stroke="rgba(0,0,0,0.1)" stroke-width="1"/>
+        <text x="250" y="55" fill="rgba(245,240,232,0.7)" font-size="9" text-anchor="middle" letter-spacing="1">PO MERI</text>
+      </svg>
+    </div>
+    <div class="hero-overlay-text">Garderobnik · Hrast · 200×120×60cm</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span>Ručna izrada</span><span class="m-sep">✦</span>
+    <span>Po vašim merama</span><span class="m-sep">✦</span>
+    <span>Lokalno drvo</span><span class="m-sep">✦</span>
+    <span>Hrast · Bor · Orah</span><span class="m-sep">✦</span>
+    <span>Jamstvo kvaliteta</span><span class="m-sep">✦</span>
+    <span>Beograd, Srbija</span><span class="m-sep">✦</span>
+    <span>Besplatna konsultacija</span><span class="m-sep">✦</span>
+    <span>Ručna izrada</span><span class="m-sep">✦</span>
+    <span>Po vašim merama</span><span class="m-sep">✦</span>
+    <span>Lokalno drvo</span><span class="m-sep">✦</span>
+    <span>Hrast · Bor · Orah</span><span class="m-sep">✦</span>
+    <span>Jamstvo kvaliteta</span><span class="m-sep">✦</span>
+  </div>
+</div>
+
+<!-- EDITORIAL -->
+<div class="editorial">
+  <div class="ed-left">
+    <h2>Iskustvo & Znanje</h2>
+    <div class="stat-block"><div class="big"><em>35</em>+</div><p>Godina u zanatu</p></div>
+    <div class="stat-block"><div class="big"><em>800</em>+</div><p>Zadovoljnih porodica</p></div>
+    <div class="stat-block"><div class="big"><em>100</em>%</div><p>Ručna izrada</p></div>
+  </div>
+  <div class="ed-mid">
+    <h2>Što radimo</h2>
+    <div class="product-featured">
+      <div class="pf-num">01 / Kuhinje</div>
+      <div class="pf-name">Kuhinje po meri</div>
+      <div class="pf-price">Od €800 · Sve vrste drveta · Prilagođene</div>
+      <span class="pf-arrow">→</span>
+    </div>
+    <div class="product-featured">
+      <div class="pf-num">02 / Ormari</div>
+      <div class="pf-name">Garderoberi & Ormari</div>
+      <div class="pf-price">Od €600 · Maksimalna funkcionalnost</div>
+      <span class="pf-arrow">→</span>
+    </div>
+    <div class="product-featured">
+      <div class="pf-num">03 / Stolovi</div>
+      <div class="pf-name">Trpezarijski stolovi</div>
+      <div class="pf-price">Od €450 · Masivno drvo · Dimenzije po izboru</div>
+      <span class="pf-arrow">→</span>
+    </div>
+    <div class="product-featured">
+      <div class="pf-num">04 / Specijalno</div>
+      <div class="pf-name">Prilagođeni projekti</div>
+      <div class="pf-price">Svaki projekat je jedinstven</div>
+      <span class="pf-arrow">→</span>
+    </div>
+  </div>
+  <div class="ed-right">
+    <h2>Naš proces</h2>
+    <div class="process-step"><div class="step-n">01</div><div><div class="step-t">Konsultacija</div><div class="step-d">Razgovaramo o vašim željama i potrebama</div></div></div>
+    <div class="process-step"><div class="step-n">02</div><div><div class="step-t">Skica & Dogovor</div><div class="step-d">Kreiramo dizajn i dogovaramo cenu</div></div></div>
+    <div class="process-step"><div class="step-n">03</div><div><div class="step-t">Ručna izrada</div><div class="step-d">Izrađujemo komad sa preciznošću</div></div></div>
+    <div class="process-step"><div class="step-n">04</div><div><div class="step-t">Dostava & Montaža</div><div class="step-d">Isporuka i montaža u vašem domu</div></div></div>
+  </div>
+</div>
+
+<!-- PRODUCTS GALLERY -->
+<section class="products-section" id="radovi">
+  <div class="products-header">
+    <h2>Portfolio</h2>
+    <a href="#">Svi projekti →</a>
+  </div>
+  <div class="p-bento">
+    <div class="pb-card">
+      <div class="pb-img" style="background: linear-gradient(135deg, #d4c5ae, #e8dfd0);">
+        <svg width="100" height="100" viewBox="0 0 100 100"><rect x="15" y="40" width="70" height="18" rx="0" fill="#8b5e3c" opacity="0.6"/><rect x="15" y="25" width="70" height="17" rx="0" fill="#6b4428" opacity="0.5"/><rect x="8" y="40" width="12" height="33" fill="#8b5e3c"/><rect x="80" y="40" width="12" height="33" fill="#8b5e3c"/></svg>
+      </div>
+      <div class="pb-info">
+        <p class="pb-cat">Mala kuhinja</p>
+        <p class="pb-name">Moderni minimalizam</p>
+        <p class="pb-meta">Hrast · 2024 · Voždovac</p>
+        <div class="pb-footer"><span class="pb-price">€1200</span><span class="pb-3d">Vidi →</span></div>
+      </div>
+    </div>
+    <div class="pb-card">
+      <div class="pb-img" style="background: linear-gradient(135deg, #c9a676, #d4c5ae);">
+        <svg width="100" height="100" viewBox="0 0 100 100"><rect x="28" y="10" width="44" height="82" rx="0" fill="#4a3520" opacity="0.6"/><line x1="28" y1="50" x2="72" y2="50" stroke="#fff" stroke-width="2" opacity="0.4"/><rect x="31" y="53" width="16" height="36" fill="#2d3520" opacity="0.5"/></svg>
+      </div>
+      <div class="pb-info">
+        <p class="pb-cat">Garderobnik</p>
+        <p class="pb-name">Prostor & Svetlo</p>
+        <p class="pb-meta">Bor · 2024 · Čukarica</p>
+        <div class="pb-footer"><span class="pb-price">€950</span><span class="pb-3d">Vidi →</span></div>
+      </div>
+    </div>
+    <div class="pb-card">
+      <div class="pb-img" style="background: linear-gradient(135deg, #e8dfd0, #d9cfc2);">
+        <svg width="100" height="100" viewBox="0 0 100 100"><rect x="8" y="38" width="84" height="8" rx="0" fill="#8b5e3c"/><rect x="8" y="54" width="84" height="8" rx="0" fill="#8b5e3c" opacity="0.7"/><rect x="10" y="38" width="6" height="52" fill="#6b4428"/><rect x="84" y="38" width="6" height="52" fill="#6b4428"/></svg>
+      </div>
+      <div class="pb-info">
+        <p class="pb-cat">Trpezarija</p>
+        <p class="pb-name">Orah Masivan</p>
+        <p class="pb-meta">Orah · 2024 · Banija</p>
+        <div class="pb-footer"><span class="pb-price">€780</span><span class="pb-3d">Vidi →</span></div>
+      </div>
+    </div>
+    <div class="pb-card">
+      <div class="pb-img" style="background: linear-gradient(135deg, #e8dfd0, #d4c5ae);">
+        <svg width="100" height="100" viewBox="0 0 100 100"><ellipse cx="50" cy="42" rx="32" ry="10" fill="#8b5e3c" opacity="0.6"/><rect x="22" y="42" width="56" height="6" fill="#6b4428"/><rect x="28" y="46" width="8" height="38" fill="#6b4428"/><rect x="64" y="46" width="8" height="38" fill="#6b4428"/></svg>
+      </div>
+      <div class="pb-info">
+        <p class="pb-cat">Stol</p>
+        <p class="pb-name">Oval Elegancija</p>
+        <p class="pb-meta">Hrast · 2023 · Dedinje</p>
+        <div class="pb-footer"><span class="pb-price">€850</span><span class="pb-3d">Vidi →</span></div>
+      </div>
+    </div>
+    <div class="pb-card">
+      <div class="pb-img" style="background: linear-gradient(135deg, #d9cfc2, #c9a676);">
+        <svg width="100" height="100" viewBox="0 0 100 100"><rect x="15" y="20" width="70" height="50" rx="4" fill="#8b5e3c" opacity="0.5"/><rect x="25" y="70" width="50" height="12" fill="#6b4428"/><rect x="35" y="82" width="10" height="14" fill="#6b4428"/></svg>
+      </div>
+      <div class="pb-info">
+        <p class="pb-cat">Krevet</p>
+        <p class="pb-name">Masivni Komfort</p>
+        <p class="pb-meta">Hrast · 140/160 cm · 2023</p>
+        <div class="pb-footer"><span class="pb-price">€1500</span><span class="pb-3d">Vidi →</span></div>
+      </div>
+    </div>
+    <div class="pb-card">
+      <div class="pb-img" style="background: linear-gradient(135deg, #e8dfd0, #d4c5ae);">
+        <svg width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="40" r="22" fill="#2d6a4f" opacity="0.3"/><rect x="46" y="55" width="8" height="22" fill="#8b5e3c"/><circle cx="50" cy="38" r="14" fill="#8b5e3c" opacity="0.6"/></svg>
+      </div>
+      <div class="pb-info">
+        <p class="pb-cat">Polica</p>
+        <p class="pb-name">Zidne Police</p>
+        <p class="pb-meta">Hrast · Različite dužine</p>
+        <div class="pb-footer"><span class="pb-price">€200</span><span class="pb-3d">Vidi →</span></div>
+      </div>
+    </div>
+    <div class="pb-card">
+      <div class="pb-img" style="background: linear-gradient(135deg, #d9cfc2, #e8dfd0);">
+        <svg width="100" height="100" viewBox="0 0 100 100"><rect x="20" y="30" width="60" height="45" rx="0" fill="#8b5e3c" opacity="0.5"/><rect x="30" y="30" width="40" height="8" rx="0" fill="#6b4428"/><rect x="22" y="73" width="56" height="5" fill="#6b4428"/></svg>
+      </div>
+      <div class="pb-info">
+        <p class="pb-cat">Stolica</p>
+        <p class="pb-name">Kuhinjska Stolica</p>
+        <p class="pb-meta">Hrast · Prilagođena</p>
+        <div class="pb-footer"><span class="pb-price">€180</span><span class="pb-3d">Vidi →</span></div>
+      </div>
+    </div>
+    <div class="pb-card" style="background: var(--gold);">
+      <div class="pb-img" style="background: rgba(201,151,59,0.3); border-bottom: 2px solid var(--black);">
+        <div style="text-align:center">
+          <div style="font-size: 2.5rem; font-weight: 700; letter-spacing: -2px;">+</div>
+          <div style="font-size: 0.7rem; letter-spacing: 2px; font-weight: 700; text-transform: uppercase;">Više radova</div>
+        </div>
+      </div>
+      <div class="pb-info">
+        <p class="pb-cat">Portfolio</p>
+        <p class="pb-name">Vidi sve radove</p>
+        <p class="pb-meta">Od 1987. do danas</p>
+        <div class="pb-footer"><span style="font-size:0.85rem;font-weight:700;">Pogledaj →</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3D SECTION -->
+<section class="s3d" id="proces">
+  <div class="s3d-copy">
+    <div>
+      <p class="s3d-label">● O Lazareviću</p>
+      <h2 class="s3d-title">Drvo koje<br>traje <br><em>zauvek</em></h2>
+      <p class="s3d-desc">Od 1987. godine, Lazarević Stolarija je poznat po izuzetnoj ručnoj izradi i upotrebi najboljeg lokalnog drveta. Svaki komad je projektovan sa preciznošću i napravljen sa strašću.</p>
+    </div>
+  </div>
+  <div class="s3d-window">
+    <div class="s3d-win-bar">
+      <div class="win-dot" style="background:#ff5f57"></div>
+      <div class="win-dot" style="background:#febc2e"></div>
+      <div class="win-dot" style="background:#28c840"></div>
+      <span class="win-title">Lazarević Stolarija · info@lazarevic.rs</span>
+    </div>
+    <div class="s3d-win-canvas">
+      <div class="wardrobe-3d">
+        <svg width="260" height="280" viewBox="0 0 260 280">
+          <rect x="30" y="30" width="200" height="220" fill="#8b5e3c" stroke="#6b4428" stroke-width="2"/>
+          <line x1="130" y1="30" x2="130" y2="250" stroke="#6b4428" stroke-width="2"/>
+          <line x1="30" y1="140" x2="230" y2="140" stroke="#6b4428" stroke-width="1.5"/>
+          <rect x="112" y="95" width="8" height="30" rx="4" fill="#c9973b"/>
+          <rect x="140" y="95" width="8" height="30" rx="4" fill="#c9973b"/>
+          <rect x="30" y="30" width="200" height="25" fill="rgba(0,0,0,0.12)"/>
+          <rect x="24" y="248" width="212" height="16" fill="#6b4428"/>
+          <rect x="38" y="264" width="18" height="12" fill="#4a3520"/>
+          <rect x="204" y="264" width="18" height="12" fill="#4a3520"/>
+          <ellipse cx="130" cy="274" rx="100" ry="6" fill="rgba(0,0,0,0.25)"/>
+          <text x="130" y="296" fill="rgba(255,255,255,0.2)" font-size="8" text-anchor="middle" letter-spacing="3">STOLARIJA</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="kontakt">
+  <div class="foot-brand">
+    <div class="logo-f">Lazarević<div class="logo-f-dot"></div></div>
+    <p>Drvo, zanat, tradicija. Od 1987. pravimo nameštaj koji se prenosi kroz generacije.</p>
+    <div class="foot-contact">
+      📍 Beograd, Srbija<br>
+      📞 +381 11 000 0000<br>
+      ✉ info@lazarevic.rs<br>
+      lazarevic.rs
+    </div>
+  </div>
+  <div class="foot-col">
+    <h4>Usluge</h4>
+    <ul>
+      <li><a href="#">Kuhinje</a></li><li><a href="#">Ormari</a></li>
+      <li><a href="#">Stolovi</a></li><li><a href="#">Police</a></li>
+      <li><a href="#">Prilagođeni projekti</a></li>
+    </ul>
+  </div>
+  <div class="foot-col">
+    <h4>Kompanija</h4>
+    <ul>
+      <li><a href="#">O nama</a></li><li><a href="#">Tim</a></li>
+      <li><a href="#">Portfolio</a></li><li><a href="#">Blog</a></li>
+    </ul>
+  </div>
+  <div class="foot-col">
+    <h4>Kontakt</h4>
+    <ul>
+      <li><a href="#">info@lazarevic.rs</a></li><li><a href="#">+381 11 000 0000</a></li>
+      <li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li>
+    </ul>
+  </div>
+  <div class="foot-bottom">
+    <p>© 2026 Lazarević Stolarija · Beograd, Srbija · Sva prava zadržana</p>
+    <p>Instagram · Facebook · YouTube</p>
+  </div>
+</footer>
+
+</body>
+</html>
